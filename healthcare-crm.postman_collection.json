@@ -1,0 +1,212 @@
+{
+  "info": {
+    "name": "Healthcare CRM Backend API",
+    "_postman_id": "f9a8b2a3-cc23-4b44-95f1-9ab1a7874230",
+    "description": "API Collection for Machine Test: Senior Laravel Backend Developer (Healthcare CRM)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept","value": "application/json"}],
+            "url": {"raw": "http://127.0.0.1:8000/api/register","protocol": "http","host": ["127.0.0.1"],"port": "8000","path": ["api","register"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Demo User\",\n    \"email\": \"demo@example.com\",\n    \"password\": \"password\",\n    \"password_confirmation\": \"password\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Get Token)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Accept","value": "application/json"}],
+            "url": {"raw": "http://127.0.0.1:8000/api/login","protocol": "http","host": ["127.0.0.1"],"port": "8000","path": ["api","login"]},
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"password\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Accept","value": "application/json"},
+              {"key": "Authorization","value": "Bearer {{token}}","type": "text"}
+            ],
+            "url": {"raw": "http://127.0.0.1:8000/api/logout","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","logout"]}
+          }
+        },
+        {
+          "name": "Get Authenticated User",
+          "request": {
+            "method":"GET",
+            "header":[
+              {"key":"Accept","value":"application/json"},
+              {"key":"Authorization","value":"Bearer {{token}}"}
+            ],
+            "url":{"raw":"http://127.0.0.1:8000/api/user","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","user"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Roles & Permissions",
+      "item": [
+        {
+          "name": "Assign Roles to User (Admin)",
+          "request": {
+            "method":"POST",
+            "header":[
+              {"key":"Accept","value":"application/json"},
+              {"key":"Authorization","value":"Bearer {{token}}"}
+            ],
+            "url":{"raw":"http://127.0.0.1:8000/api/users/1/roles","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","users","1","roles"]},
+            "body":{
+              "mode":"raw",
+              "raw":"{ \"roles\": [\"Doctor\", \"CRM Agent\"] }"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name":"Create Patient (Admin/CRM)",
+          "request":{
+            "method":"POST",
+            "header":[
+              {"key":"Accept","value":"application/json"},
+              {"key":"Authorization","value":"Bearer {{token}}"}
+            ],
+            "url":{"raw":"http://127.0.0.1:8000/api/patients"},
+            "body":{
+              "mode":"raw",
+              "raw":"{\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"date_of_birth\": \"1990-02-05\",\n  \"gender\": \"Male\",\n  \"phone_number\": \"+911234567890\",\n  \"email\": \"john@example.com\",\n  \"address\": \"Street No 5\",\n  \"emergency_contact_name\": \"Jane Doe\",\n  \"emergency_contact_phone\": \"9876543210\",\n  \"insurance_details\": {\"policy_number\":\"POL0001\",\"provider\":\"ABC Health\"}\n}"
+            }
+          }
+        },
+        {
+          "name":"List All Patients (Admin/CRM)",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/patients"
+          }
+        },
+        {
+          "name":"Get Patient Details",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/patients/PAT-XXXXXX"
+          }
+        },
+        {
+          "name":"Update Patient",
+          "request":{
+            "method":"PUT",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/patients/PAT-XXXXXX",
+            "body":{
+              "mode":"raw",
+              "raw":"{ \"phone_number\": \"+911111111111\" }"
+            }
+          }
+        },
+        {
+          "name":"Delete Patient (Admin)",
+          "request":{
+            "method":"DELETE",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/patients/PAT-XXXXXX"
+          }
+        },
+        {
+          "name":"Get Patient Audit Logs (Admin Only)",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/patients/PAT-XXXXXX/audits"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item":[
+        {
+          "name":"Create Appointment",
+          "request":{
+            "method":"POST",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/appointments",
+            "body":{
+              "mode":"raw",
+              "raw":"{\n  \"patient_id\": 1,\n  \"doctor_id\": 1,\n  \"appointment_date\": \"2025-12-10\",\n  \"appointment_time\": \"10:00\",\n  \"notes\": \"Regular checkup\"\n}"
+            }
+          }
+        },
+        {
+          "name":"List All Appointments (Admin/CRM)",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/appointments"
+          }
+        },
+        {
+          "name":"Get Appointment Details",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/appointments/1"
+          }
+        },
+        {
+          "name":"Update Appointment (status/date/time)",
+          "request":{
+            "method":"PUT",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/appointments/1",
+            "body":{"mode":"raw","raw":"{ \"status\":\"Confirmed\" }"}
+          }
+        },
+        {
+          "name":"Cancel Appointment (Admin/CRM)",
+          "request":{
+            "method":"DELETE",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/appointments/1"
+          }
+        },
+        {
+          "name":"Appointments by Patient",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/appointments/patient/1"
+          }
+        },
+        {
+          "name":"Appointments by Doctor",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url":"http://127.0.0.1:8000/api/appointments/doctor/1"
+          }
+        }
+      ]
+    }
+  ],
+  "variable":[{"key":"token","value":""}]
+}
